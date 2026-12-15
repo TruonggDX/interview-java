@@ -1,0 +1,15 @@
+window.THEORY = window.THEORY || {};
+window.THEORY["t09"] = [
+ {
+  "h": "Try-with-resources",
+  "md": "**Try-with-resources** (từ Java 7) tự động đóng resource sau khi dùng xong.\n\n- Resource phải implement `java.lang.AutoCloseable` (hoặc `java.io.Closeable`).\n- Khai báo resource trong ngoặc đơn ngay sau `try`.\n- Khi khối try kết thúc (bình thường hay do exception), `close()` được gọi tự động, theo thứ tự ngược với thứ tự khai báo.\n\n**Lợi ích**: code sạch, không cần `finally` chỉ để đóng resource, tránh quên đóng hoặc xử lý sai exception trong chính `finally`. Nếu cả try body và `close()` đều ném exception, exception của close được gắn vào **suppressed exception** (`getSuppressed()`) thay vì làm mất exception gốc.\n\nTrước Java 7:\n\n```java\nBufferedReader br = null;\ntry {\n    br = new BufferedReader(new FileReader(\"file\"));\n    System.out.println(br.readLine());\n} catch (IOException e) {\n    e.printStackTrace();\n} finally {\n    if (br != null) {\n        try { br.close(); } catch (IOException ex) { ex.printStackTrace(); }\n    }\n}\n```\n\nTừ Java 7:\n\n```java\ntry (BufferedReader br = new BufferedReader(new FileReader(\"file\"))) {\n    System.out.println(br.readLine());\n} catch (IOException e) {\n    e.printStackTrace();\n}\n// br.close() tự động được gọi\n```"
+ },
+ {
+  "h": "Return trong try và finally",
+  "md": "Câu hỏi kinh điển: kết quả của đoạn sau là gì?\n\n```java\ntry { return true; } finally { return false; }\n```\n\nKết quả là **false**. Khối `finally` luôn chạy trước khi method thực sự thoát, kể cả khi đã có `return` trong `try`/`catch`.\n\nLuồng thực thi:\n\n1. Vào khối try, gặp `return true` và chuẩn bị giá trị trả về.\n2. Trước khi thoát, JVM chạy khối `finally`.\n3. Trong finally gặp `return false`, ghi đè giá trị đã chuẩn bị.\n4. Method trả về `false`.\n\nĐặt `return` trong `finally` là **bad practice**: nó nuốt luôn exception đang bay và làm luồng điều khiển khó hiểu.\n\n> Hay bị hỏi: finally không chạy khi nào? Khi gọi `System.exit()`, JVM crash, hoặc thread bị kill. Nếu finally chỉ sửa biến primitive đã return trong try thì giá trị trả về không đổi, chỉ `return` trong finally mới ghi đè."
+ },
+ {
+  "h": "Thứ tự chạy try, catch, finally và các lưu ý",
+  "md": "Nền tảng để trả lời các câu hỏi về exception:\n\n- `try`: chứa code có thể ném exception. `catch` bắt exception theo kiểu; có thể multi-catch `catch (A | B e)` (Java 7).\n- `finally`: luôn chạy dù có exception hay không, thường dùng để dọn dẹp (nay ưu tiên try-with-resources).\n- **Checked exception** (kế thừa `Exception` trừ `RuntimeException`) bắt buộc catch hoặc khai báo `throws`; **unchecked** (`RuntimeException`, `Error`) thì không.\n\n```java\nstatic int test() {\n    int x = 1;\n    try {\n        return x;      // giá trị 1 đã được lưu để trả về\n    } finally {\n        x = 2;         // không đổi giá trị trả về (vẫn là 1)\n    }\n}\n```\n\n> Hay bị hỏi: nếu cả try và finally đều ném exception thì sao? Exception của finally thắng, exception từ try bị mất (trừ khi dùng try-with-resources, nơi nó được lưu dạng suppressed)."
+ }
+];

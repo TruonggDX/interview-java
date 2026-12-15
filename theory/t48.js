@@ -1,0 +1,15 @@
+window.THEORY = window.THEORY || {};
+window.THEORY["t48"] = [
+ {
+  "h": "Domain-Driven Design (DDD)",
+  "md": "**DDD** là cách tiếp cận thiết kế phần mềm tập trung vào việc **mô hình hóa theo domain (nghiệp vụ)**, kết nối implementation với khái niệm và thuật ngữ của domain để giải quyết độ phức tạp của hệ thống lớn.\n\nKhái niệm cốt lõi:\n\n- **Ubiquitous Language**: ngôn ngữ chung giữa developer, domain expert và stakeholder, dùng thống nhất trong cả trao đổi lẫn code.\n- **Bounded Context**: ranh giới rõ ràng trong đó một domain model có hiệu lực; mỗi context có Ubiquitous Language riêng (ví dụ \"Customer\" ở Sales khác \"Customer\" ở Support).\n- **Aggregate**: cụm Entity và Value Object được xử lý như một đơn vị; có **Aggregate Root** là điểm truy cập duy nhất để sửa đổi, bảo đảm tính bất biến (invariant) và ranh giới transaction.\n- **Domain Events**: sự kiện đã xảy ra trong domain mà phần khác quan tâm (`OrderPlaced`, `UserRegistered`).\n\n**DDD và Microservices**: mỗi Bounded Context thường tương ứng một microservice, giúp xác định ranh giới service tự nhiên, trách nhiệm rõ ràng và gắn kết (cohesive).\n\n> Hay bị hỏi: Entity khác Value Object (có định danh vs so sánh theo giá trị), vì sao tham chiếu giữa Aggregate nên qua ID."
+ },
+ {
+  "h": "CQRS",
+  "md": "**CQRS (Command Query Responsibility Segregation)** tách biệt thao tác **ghi** và **đọc** dữ liệu thành hai mô hình riêng.\n\n- **Command**: thay đổi trạng thái (Create, Update, Delete), không trả về dữ liệu nghiệp vụ.\n- **Query**: truy vấn dữ liệu, **không** thay đổi trạng thái.\n\n**Lý do dùng**:\n\n- **Tối ưu hóa**: mô hình dữ liệu, database, công nghệ riêng cho đọc và ghi (ví dụ ghi vào SQL chuẩn hóa, đọc từ bản denormalized hoặc Elasticsearch).\n- **Scalability**: scale read side và write side độc lập (thường đọc nhiều hơn ghi rất nhiều).\n- **Bảo mật**: dễ áp quyền khác nhau cho đọc và ghi.\n\n**Đánh đổi**: tăng độ phức tạp; nếu read model tách DB riêng thì phải đồng bộ (thường qua event) và chấp nhận **eventual consistency**. CQRS hay đi cùng Event Sourcing, nhưng không bắt buộc. Với CRUD đơn giản thì không đáng áp dụng."
+ },
+ {
+  "h": "Eventual Consistency",
+  "md": "**Eventual Consistency** là mô hình nhất quán trong hệ thống phân tán: nếu không có cập nhật mới, tất cả replica của dữ liệu **sẽ dần trở nên nhất quán** theo thời gian.\n\nĐặc điểm:\n\n- **Không nhất quán ngay lập tức**: sau một cập nhật có độ trễ trước khi mọi replica được cập nhật, nên đọc ngay có thể thấy dữ liệu cũ.\n- Đổi lại hệ thống đạt **availability** và **scalability** cao hơn (liên hệ định lý CAP: ưu tiên A và P hơn C mạnh).\n\nSo với **strong consistency**: mọi lần đọc đều thấy ghi mới nhất nhưng tốn latency và giảm availability.\n\nLiên hệ: CQRS với read model tách riêng, microservices với database-per-service và event-driven (Saga) đều dẫn tới eventual consistency. Cần thiết kế UI/nghiệp vụ chấp nhận độ trễ ngắn, xử lý idempotency và thứ tự sự kiện.\n\n> Hay bị hỏi: ví dụ thực tế (DNS, số like mạng xã hội, tồn kho giữa các service) và cách giảm tác động (read-your-writes, versioning)."
+ }
+];
