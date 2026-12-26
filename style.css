@@ -229,3 +229,5 @@ textarea:focus,.search:focus{outline:2px solid var(--primary);outline-offset:1px
   .table{font-size:13px}
 }
 .md-table td,.md-table th{word-break:normal;overflow-wrap:break-word}
+.nav-link.lh-link{background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;margin:4px 0 8px}
+.nav-link.lh-link:hover{background:linear-gradient(135deg,#115e59,#155e75)}

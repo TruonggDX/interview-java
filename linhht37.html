@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d9488">
+<title>linhht37 · Ôn tập Java, SQL, Spring</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lh/lh.css">
+</head>
+<body class="lh">
+<header class="lh-top">
+  <div class="lh-top-in">
+    <a class="lh-brand" href="#/">🎓 linhht37</a>
+    <nav class="lh-nav" id="lhNav">
+      <a href="#/" data-nav="home">🗺️ Lộ trình</a>
+      <a href="#/exams" data-nav="exams">📝 10 đề ôn luyện</a>
+      <a href="#/progress" data-nav="progress">📊 Tiến độ</a>
+    </nav>
+    <a class="lh-switch" href="index.html" title="Chuyển sang bộ Java Interview">☕ Java Interview ›</a>
+  </div>
+</header>
+<main class="lh-main" id="main"></main>
+<script src="lh/meta.js"></script>
+<script>
+(function(){
+  var M=window.LH_META, out=[];
+  M.lessons.forEach(function(l){out.push('lh/lessons/'+l.id+'.js','lh/quiz/'+l.id+'.js');});
+  M.exams.forEach(function(e){out.push('lh/exams/'+e.id+'.js');});
+  window.LH=window.LH||{lessons:{},quiz:{},exams:{}};
+  out.forEach(function(f){document.write('<script src="'+f+'"><\/script>');});
+})();
+</script>
+<script src="lh/lh.js"></script>
+</body>
+</html>

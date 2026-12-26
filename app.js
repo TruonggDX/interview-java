@@ -121,6 +121,7 @@
   var openGroups = {}, openTopics = {};
   function renderNav(route) {
     var q = norm($('#search').value), h = '';
+    h += '<a class="nav-link lh-link" href="linhht37.html">🎓 linhht37 · Java, SQL, Spring ›</a>';
     h += '<a class="nav-link' + (route.name === 'home' ? ' active' : '') + '" href="#/">🏠 Trang chủ</a>';
     h += '<a class="nav-link' + (route.name === 'stats' ? ' active' : '') + '" href="#/stats">📊 Đánh giá năng lực</a>';
     M.forEach(function (g, gi) {
